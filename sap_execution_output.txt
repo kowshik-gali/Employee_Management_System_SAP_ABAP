@@ -1,0 +1,80 @@
+SAP NetWeaver 7.5 Application Server Initialized.
+Database connection established (Client 100).
+
+================================================================================
+--- SAP GUI SIMULATION: T-Code: ZEMP_DEPT | Report: ZEMP_DEPT_MAINTENANCE | Mode: P_SEED ---
+================================================================================
+--- INITIAL TEST DATA SEEDING COMPLETE ---
+4 Departments inserted into ZEMP_DEPT.
+4 Employees inserted into ZEMP_MASTER & ZEMP_SALARY.
+System is fully primed for testing.
+
+================================================================================
+--- SAP GUI SIMULATION: T-Code: ZEMP_MAINTAIN | Module Pool: SAPMZEMP_MAINTAIN | Mode: REG ---
+================================================================================
+[Dynpro Screen 1000] User selects 'Register Employee'
+[Dynpro Screen 1000] Entered Employee ID: 10000005
+[Function Module Z_EMP_VALIDATE_REGISTRATION] Employee ID 10000005 is valid and available.
+[Dynpro Screen 2000] Transitioning to Detail Screen...
+[Dynpro Screen 2000] User enters: Michael Green | Dept: IT01 | DOB: 19950101 | Joined: 20260625 | Stat: A
+[Dynpro Screen 2000] User clicks [SAVE] icon in application toolbar.
+MESSAGE S001(ZEMP_MSG): Employee 10000005 successfully registered.
+
+================================================================================
+--- SAP GUI SIMULATION: T-Code: ZEMP_PAYSLIP | Driver: ZEMP_PAYSLIP_DRIVER | Mode: P_CALC ---
+================================================================================
+[Selection Screen] User enters Employee ID: 10000005 | Basic Pay: 9000.00 | Curr: USD
+[Selection Screen] User selects 'Calculate Salary' radio button and clicks Execute (F8).
+MESSAGE S008(ZEMP_MSG): Salary details for employee 10000005 updated.
+--- SALARY CALCULATION SUCCESSFUL ---
+Employee ID : 10000005
+Basic Pay   : 9,000.00 USD
+Allowances  : 1,800.00 USD (20%)
+Deductions  : 900.00 USD (10%)
+Net Salary  : 9,900.00 USD
+
+================================================================================
+--- SAP GUI SIMULATION: T-Code: ZEMP_SEARCH | Report: ZEMP_SEARCH_ALV_REPORT | Object-Oriented ALV ---
+================================================================================
+[Selection Screen] User clicks Execute (F8) with default parameters (Status = 'A').
+[S/4HANA Open SQL] Executing 3-Table Pushdown Join (ZEMP_MASTER + ZEMP_DEPT + ZEMP_SALARY)...
+[CL_SALV_TABLE] Rendering ALV Grid Display...
+
+--------------------------------------------------------------------------------------------------------------
+EMP ID     FIRST NAME   LAST NAME    DEPT   DEPT NAME                LOCATION        JOIN DATE    STAT  NET SALARY  
+--------------------------------------------------------------------------------------------------------------
+10000001   John         Doe          IT01   Information Technology   New York        20150601     A     8,800.00 USD
+10000002   Jane         Smith        HR01   Human Resources          Chicago         20180115     A     7,550.00 USD
+10000003   Robert       Johnson      FIN1   Corporate Finance        New York        20120301     A     10,000.00 USD
+10000005   Michael      Green        IT01   Information Technology   New York        20260625     A     9,900.00 USD
+--------------------------------------------------------------------------------------------------------------
+[ALV Toolbar Enabled: Sort | Filter | Export to Excel | Auto-Optimized Columns]
+
+================================================================================
+--- SAP GUI SIMULATION: T-Code: ZEMP_PAYSLIP | Smart Form: ZEMP_SF_PAYSLIP | Print Preview ---
+================================================================================
+[Selection Screen] User enters Employee ID: 10000005 | Period: June 2026
+[Selection Screen] User selects 'Print Pay Slip' radio button and clicks Execute (F8).
+[SSF_FUNCTION_MODULE_NAME] Resolved dynamic Function Module: /1BCDWB/SF00000123
+[Smart Forms] Opening Print Preview Window (Spool: LP01)...
+
++----------------------------------------------------------------------------+
+|                         EMPLOYEE MONTHLY PAY SLIP                          |
++----------------------------------------------------------------------------+
+| Employee ID : 10000005                  Department  : Information Technology    |
+| Full Name   : Michael Green             Cost Center : CC_IT                     |
+| Pay Period  : June 2026                 Currency    : USD                       |
++----------------------------------------------------------------------------+
+| Salary Component                              | Amount                     |
++----------------------------------------------------------------------------+
+| Basic Salary                                  |                   9,000.00 |
+| Allowances (20%)                              |                 + 1,800.00 |
+| Deductions (10%)                              |                   - 900.00 |
++----------------------------------------------------------------------------+
+| NET PAYABLE SALARY                            |               9,900.00 USD |
++----------------------------------------------------------------------------+
+| Disclaimer: Computer generated document. No signature required.            |
+| Generated on: June 25, 2026 | Spool ID: 0000984712                    |
++----------------------------------------------------------------------------+
+
+[Simulation Finished Successfully. Closing SAP Session.]
